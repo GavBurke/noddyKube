@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service-e2e
+  labels: 
+    run: nginx-service-e2e
+spec:
+  type: NodePort
+  selector: 
+    k8s-app: nginx-server-e2e
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80

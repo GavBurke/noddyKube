@@ -1,0 +1,3 @@
+4 root objects: apiVersion, kind, metadata, spec
+apiVersion: v1, api/v1
+kind: deployment, pod, service, replicaset

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-gcp
+spec:
+  selector:
+    matchLabels:
+      k8s-app: nginx-server
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        k8s-app: nginx-server
+    spec:
+      containers:
+      - name: nginx-server-gcp
+        image: gcr.io/google-containers/nginx:test-cmd
+        ports:
+        - containerPort: 80

@@ -1,0 +1,18 @@
+- name: nrf-demo-pricestrat-pricingapi
+  hostname: nrf-demo-pricestrat-pricingapi.demo-dev.dunnhumby.cloud
+  baseUrl: /
+  backend: http://pricingapi.nrf-demo.pricestrat.internal.demo-dev.dunnhumby.cloud
+  users:
+    - gavinbu@dunnhumby.com
+    - matf@dunnhumby.com
+    - kss_alexm@dunnhumby.com
+    - mariapa@dunnhumby.com
+    - kss_georgeh@dunnhumby.com
+    - mikeba@dunnhumby.com
+    - robertbi@dunnhumby.com
+    - kss_tomf@dunnhumby.com
+    - troyc@dunnhumby.com
+    - amitb@dunnhumby.com
+    - tatsianm@dunnhumby.com
+  groups: 
+    - demo-dev-users

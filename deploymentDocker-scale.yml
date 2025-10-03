@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-docker
+spec:
+  selector:
+    matchLabels:
+      k8s-app: nginx-server
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        k8s-app: nginx-server
+    spec:
+      containers:
+      - name: nginx-server-docker
+        image: nginx:latest
+        ports:
+        - containerPort: 80

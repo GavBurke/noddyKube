@@ -1,0 +1,66 @@
+minikube ssh
+minikube dashboard
+minikube status
+minikube start --docker-env http_proxy=http://ukproxy1.dunnhumby.co.uk:8080 \
+               --docker-env https_proxy=http://ukproxy1.dunnhumby.co.uk:8080 \
+               --docker-env no_proxy="localhost,.googleapis.com,192.168.99.100,127.0.0.1,.duunhumby.co.uk" \
+			   ## DOES NOT WORK ??
+
+kubectl apply -f file.yaml  # Can also create
+kubectl create -f file.yaml # Does just as above on first run
+kubectl get deploy/svc/pods
+kubectl describe deploy/svc/pods
+
+
+
+
+# Stand-up pod and expose via CLI and not YAML:
+
+kubectl run nginx --image=gcr.io/google-containers/nginx
+kubectl expose deployment nginx --port=80 --target-port=80 --type=NodePort   # target-port optional, defaults to port 
+
+# Can expose same pod/deployment more than once
+
+C:\Users\gavinbu>kubectl expose deployment nginx --port=80 --type=NodePort --name=nginx2
+service/nginx2 exposed
+
+C:\Users\gavinbu>
+C:\Users\gavinbu>kubectl get svc
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+kubernetes      ClusterIP   10.96.0.1       <none>        443/TCP        16d
+nginx           NodePort    10.102.168.5    <none>        80:30384/TCP   98s
+nginx-service   NodePort    10.97.25.216    <none>        80:31071/TCP   16d
+nginx2          NodePort    10.102.160.21   <none>        80:32341/TCP   2s
+
+C:\Users\gavinbu>
+C:\Users\gavinbu>kubectl describe svc nginx
+Name:                     nginx
+Namespace:                default
+Labels:                   run=nginx
+Annotations:              <none>
+Selector:                 run=nginx
+Type:                     NodePort
+IP:                       10.102.168.5
+Port:                     <unset>  80/TCP
+TargetPort:               80/TCP
+NodePort:                 <unset>  30384/TCP
+Endpoints:                172.17.0.7:80
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Events:                   <none>
+
+C:\Users\gavinbu>kubectl describe svc nginx2
+Name:                     nginx2
+Namespace:                default
+Labels:                   run=nginx
+Annotations:              <none>
+Selector:                 run=nginx
+Type:                     NodePort
+IP:                       10.102.160.21
+Port:                     <unset>  80/TCP
+TargetPort:               80/TCP
+NodePort:                 <unset>  32341/TCP
+Endpoints:                172.17.0.7:80
+Session Affinity:         None
+External Traffic Policy:  Cluster
+Events:                   <none>

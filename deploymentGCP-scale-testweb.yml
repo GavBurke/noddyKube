@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment-e2e
+spec:
+  selector:
+    matchLabels:
+      k8s-app: nginx-server-e2e
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        k8s-app: nginx-server-e2e
+    spec:
+      containers:
+      - name: nginx-server-e2e
+        image: gcr.io/google-containers/test-webserver:e2e
+        ports:
+        - containerPort: 80
